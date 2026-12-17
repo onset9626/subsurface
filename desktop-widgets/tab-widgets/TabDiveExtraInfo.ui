@@ -106,9 +106,6 @@
       </sizepolicy>
      </property>
      <layout class="QHBoxLayout">
-      <property name="sizeConstraint">
-       <enum>QLayout::SetMinimumSize</enum>
-      </property>
       <property name="leftMargin">
        <number>4</number>
       </property>
@@ -143,9 +140,6 @@
       </sizepolicy>
      </property>
      <layout class="QHBoxLayout">
-      <property name="sizeConstraint">
-       <enum>QLayout::SetMinimumSize</enum>
-      </property>
       <property name="leftMargin">
        <number>4</number>
       </property>
@@ -180,9 +174,6 @@
       </sizepolicy>
      </property>
      <layout class="QHBoxLayout">
-      <property name="sizeConstraint">
-       <enum>QLayout::SetMinimumSize</enum>
-      </property>
       <property name="leftMargin">
        <number>4</number>
       </property>
@@ -217,9 +208,6 @@
       </sizepolicy>
      </property>
      <layout class="QHBoxLayout">
-      <property name="sizeConstraint">
-       <enum>QLayout::SetMinimumSize</enum>
-      </property>
       <property name="leftMargin">
        <number>4</number>
       </property>
