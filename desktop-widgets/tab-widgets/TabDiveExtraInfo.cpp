@@ -13,16 +13,24 @@
 #include <QSet>
 #include <QSignalBlocker>
 
-// Override the disabled-text colour so the combo remains readable in both
-// light and dark themes when it is disabled (only one option available).
-// Platform defaults often render disabled text as near-invisible grey.
-static void setReadableWhenDisabled(QComboBox *combo)
+// AI-generated (Claude): with nothing to choose from, show the value as plain
+// text like the other fields instead of a combo box that cannot be opened.
+static void showComboIfChoice(QComboBox *combo, QLabel *label)
 {
-	QPalette p = combo->palette();
-	QColor activeText = p.color(QPalette::Active, QPalette::WindowText);
-	p.setColor(QPalette::Disabled, QPalette::Text,       activeText);
-	p.setColor(QPalette::Disabled, QPalette::ButtonText, activeText);
-	combo->setPalette(p);
+	const bool choice = combo->count() > 1;
+	combo->setVisible(choice);
+	label->setVisible(!choice);
+	label->setText(combo->currentText());
+}
+
+// AI-generated (Claude): a shown combo box is taller than the labels; give the
+// labels its height then, so that all boxes in the row line up.
+static void alignFieldHeights(Ui::TabDiveExtraInfo *ui)
+{
+	const bool comboShown = !ui->modelCombo->isHidden() || !ui->serialCombo->isHidden();
+	const int height = comboShown ? ui->modelCombo->sizeHint().height() : 0;
+	for (QLabel *label: { ui->modelLabel, ui->serialLabel, ui->firmware, ui->date, ui->duration, ui->diveMode })
+		label->setMinimumHeight(height);
 }
 
 TabDiveExtraInfo::TabDiveExtraInfo(MainTab *parent) :
@@ -33,9 +41,6 @@ TabDiveExtraInfo::TabDiveExtraInfo(MainTab *parent) :
 	ui->setupUi(this);
 	ui->extraData->setModel(extraDataModel);
 	ui->extraData->horizontalHeader()->setStretchLastSection(true);
-
-	setReadableWhenDisabled(ui->modelCombo);
-	setReadableWhenDisabled(ui->serialCombo);
 
 	connect(ui->modelCombo, QOverload<int>::of(&QComboBox::activated),
 		this, &TabDiveExtraInfo::onModelComboActivated);
@@ -133,8 +138,9 @@ void TabDiveExtraInfo::populateSerialCombo(const QString &modelName, int selecte
 	}
 
 	ui->serialCombo->setCurrentIndex(comboIndexToSelect);
-	// Only enable the serial combo when there are multiple DCs with the same model
-	ui->serialCombo->setEnabled(ui->serialCombo->count() > 1);
+	// Only offer a choice when there are multiple DCs with the same model
+	showComboIfChoice(ui->serialCombo, ui->serialLabel);
+	alignFieldHeights(ui);
 }
 
 void TabDiveExtraInfo::updateData(const std::vector<dive *> &, dive *currentDive, int currentDC)
@@ -162,8 +168,8 @@ void TabDiveExtraInfo::updateData(const std::vector<dive *> &, dive *currentDive
 		if (modelIdx >= 0)
 			ui->modelCombo->setCurrentIndex(modelIdx);
 
-		// Only enable the model combo when there are multiple distinct model names
-		ui->modelCombo->setEnabled(models.size() > 1);
+		// Only offer a choice when there are multiple distinct model names
+		showComboIfChoice(ui->modelCombo, ui->modelLabel);
 	}
 
 	// --- Populate serial combo for the current model ---
@@ -196,9 +202,10 @@ void TabDiveExtraInfo::clear()
 	QSignalBlocker blockSerial(ui->serialCombo);
 
 	ui->modelCombo->clear();
-	ui->modelCombo->setEnabled(false);
+	showComboIfChoice(ui->modelCombo, ui->modelLabel);
 	ui->serialCombo->clear();
-	ui->serialCombo->setEnabled(false);
+	showComboIfChoice(ui->serialCombo, ui->serialLabel);
+	alignFieldHeights(ui);
 	ui->firmware->clear();
 	ui->date->clear();
 	ui->duration->clear();

@@ -24,9 +24,6 @@
       </sizepolicy>
      </property>
      <layout class="QHBoxLayout">
-      <property name="sizeConstraint">
-       <enum>QLayout::SetMinimumSize</enum>
-      </property>
       <property name="leftMargin">
        <number>4</number>
       </property>
@@ -49,6 +46,13 @@
         </property>
        </widget>
       </item>
+      <item>
+       <widget class="QLabel" name="modelLabel">
+        <property name="alignment">
+         <set>Qt::AlignCenter</set>
+        </property>
+       </widget>
+      </item>
      </layout>
     </widget>
    </item>
@@ -65,9 +69,6 @@
       </sizepolicy>
      </property>
      <layout class="QHBoxLayout">
-      <property name="sizeConstraint">
-       <enum>QLayout::SetMinimumSize</enum>
-      </property>
       <property name="leftMargin">
        <number>4</number>
       </property>
@@ -87,6 +88,13 @@
         </property>
         <property name="sizeAdjustPolicy">
          <enum>QComboBox::AdjustToMinimumContentsLengthWithIcon</enum>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="serialLabel">
+        <property name="alignment">
+         <set>Qt::AlignCenter</set>
         </property>
        </widget>
       </item>
